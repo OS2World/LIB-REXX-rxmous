@@ -1,0 +1,12 @@
+system os2v2_dll initinstance terminstance
+name dll\rxmous.dll
+option manyautodata
+option map=dll\rxmous.map
+option description '@#OS2World:1.001#@Rxmous 1.01 (Open Watcom 2)'
+export MousInit.1
+export ClickPos.2
+export MousClos.3
+file dll\rxmous.obj
+library clib3r.lib
+library os2386.lib
+library rexx.lib

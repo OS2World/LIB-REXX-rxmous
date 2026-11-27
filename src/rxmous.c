@@ -9,6 +9,9 @@
 
 #define INCL_MOU
 #define INCL_DOSPROCESS
+/* The Toolkit rexxsaa.h exposes the external-function declarations only
+   when INCL_RXFUNC is defined (os2tk45\h\rexxsaa.h:449). */
+#define INCL_RXFUNC
 #include <os2.h>
 #include <stdio.h>
 #include <string.h>
@@ -40,7 +43,7 @@ static int FuncCnt = sizeof(RxFuncTbl)/sizeof(PCSZ);
 HMOU mh = 0;
 
 
-ULONG MousInit(CHAR *name,         /* Initialization Routine */
+ULONG APIENTRY MousInit(CHAR *name,         /* Initialization Routine */
                ULONG numargs,      /* Number of arguments */
                RXSTRING args[],    /* Null-terminated RXSTRINGs array*/
                CHAR *queuename,    /* Current external data queue name */
@@ -57,7 +60,7 @@ ULONG MousInit(CHAR *name,         /* Initialization Routine */
   }
 
   for (j = 2; j < FuncCnt; j++) {
-    RexxRegisterFunctionDll(RxFuncTbl[j],RxFuncTbl[0], RxFuncTbl[j]);
+    RexxRegisterFunctionDll((PSZ)RxFuncTbl[j],(PSZ)RxFuncTbl[0], (PSZ)RxFuncTbl[j]);
   }
   rc = MouOpen("", &mh);
 
@@ -68,7 +71,7 @@ ULONG MousInit(CHAR *name,         /* Initialization Routine */
   return FUNC_OK;
 }
 
-ULONG MousClos(CHAR *name,  /* Termination Routine */
+ULONG APIENTRY MousClos(CHAR *name,  /* Termination Routine */
                ULONG numargs,      /* Number of arguments */
                RXSTRING args[],    /* Null-terminated RXSTRINGs array*/
                CHAR *queuename,    /* Current external data queue name */
@@ -82,7 +85,7 @@ ULONG MousClos(CHAR *name,  /* Termination Routine */
     return FUNC_FAILED;
   }
   for (j = 2; j < FuncCnt; j++) {
-    RexxDeregisterFunction(RxFuncTbl[j]);
+    RexxDeregisterFunction((PSZ)RxFuncTbl[j]);
   }
 
   MouClose(mh);
@@ -94,7 +97,7 @@ ULONG MousClos(CHAR *name,  /* Termination Routine */
 
 /*-----------  User Functions --------------- */
 
-ULONG ClickPos(CHAR *name,  /* User Routine name */
+ULONG APIENTRY ClickPos(CHAR *name,  /* User Routine name */
         ULONG numargs,      /* Number of arguments */
         RXSTRING args[],    /* Null-terminated RXSTRINGs array*/
         CHAR *queuename,    /* Current external data queue name */
